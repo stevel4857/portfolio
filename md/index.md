@@ -4,6 +4,8 @@ description: "Strategic web design and digital experiences for museums, nonprofi
 canonical: "https://steveknowsweb.com/"
 language: "en"
 ---
+![Steve Luiting](https://steveknowsweb.com/assets/images/steve-hero-1920.jpg?v=3)
+
 COLORADO • 30+ YEARS
 
 # Future-proof  
@@ -385,13 +387,17 @@ What colleagues say
 
 [See all testimonials →](https://steveknowsweb.com/testimonials.html)
 
-> One of the most inspired, innovative and forward thinking individuals I've ever had the pleasure of meeting or working with.
+>  ![Brian Kenny](https://steveknowsweb.com/assets/images/testimonials/brian-kenny-circle.png)
+> 
+> Brian Kenny · The Cable Center/Syndeo Institute
+> 
+> The best way I can describe him is as a driven visionary. He will do great work for you, guaranteed.
+
+>  ![Nic van Dessel](https://steveknowsweb.com/assets/images/testimonials/nic-van-dessel-circle.png)
 > 
 > Nic van Dessel · The Cable Center/Syndeo Institute
-
-> Steve is a talented designer. He's smart, funny, inventive and basically a joy to have around.
 > 
-> Susan Fey · Wisconsin Public Television
+> One of the most inspired, innovative and forward thinking individuals I've ever had the pleasure of meeting or working with.
 
 LET'S WORK TOGETHER
 

@@ -9,6 +9,14 @@ language: "en"
 
 Articles by Steve Luiting on strategic web design, digital preservation, and AI-accelerated workflows.
 
+## [I Wrote a Song for My Daughter, Then I Built Her a Singer](https://steveknowsweb.com/blog/i-wrote-a-song-for-my-daughter-then-i-built-her-a-singer)
+
+*2026-12-06 · Music · 5 min*
+
+It started with a song for my daughter, Reilly. I wrote "You Oughta Listen" in a woman's voice, then built a singer named Dort Farrell after my mom so the songs would sound like the same person.
+
+Markdown: [i-wrote-a-song-for-my-daughter-then-i-built-her-a-singer.md](/md/blog/i-wrote-a-song-for-my-daughter-then-i-built-her-a-singer.md)
+
 ## [I Asked an AI to Film My Memories](https://steveknowsweb.com/blog/i-asked-an-ai-to-film-my-memories)
 
 *2026-11-19 · Music · 5 min*
