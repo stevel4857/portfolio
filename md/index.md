@@ -4,7 +4,7 @@ description: "Strategic web design and digital experiences for museums, nonprofi
 canonical: "https://steveknowsweb.com/"
 language: "en"
 ---
-![Steve Luiting](https://steveknowsweb.com/assets/images/steve-hero-1920.jpg?v=3)
+![Steve Luiting](https://steveknowsweb.com/assets/images/steve-hero-1920.jpg?v=20261207a)
 
 COLORADO • 30+ YEARS
 
