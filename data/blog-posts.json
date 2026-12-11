@@ -1,5 +1,27 @@
 [
   {
+    "id": 29,
+    "slug": "x-video-tube-turn-x-into-a-clean-video-grid",
+    "title": "X Video Tube: Turn X Into a Clean Video Grid",
+    "date": "2026-12-11",
+    "author": "Steve Luiting",
+    "category": "Experiments",
+    "readTime": "3 min",
+    "excerpt": "I made a free, open source Chrome and Edge extension that turns x.com into a clean, dark, YouTube style grid of videos only. No API fees, and one click takes you back to normal X.",
+    "content": "<p>I like watching videos on X, but the regular timeline mixes them in with everything else. Text posts, replies, ads. I mostly wanted the videos, laid out so I could browse them the way I browse YouTube. So I built a little browser extension that does that, and I called it <strong>X Video Tube</strong>.</p><p>It's free and <a href=\"https://github.com/stevel4857/x-video-tube\" target=\"_blank\" rel=\"noopener\">open source on GitHub</a>, under the MIT license. The current version is 1.3.0, and it works in Chrome and Edge.</p><h3>What it does</h3><p>When you open <a href=\"https://x.com\" target=\"_blank\" rel=\"noopener\">x.com</a> with it on, you get a clean, dark grid of videos and nothing else. Each card shows the thumbnail, how long the video is, and who posted it. Promoted posts are left out.</p><p>It doesn't use X's API, so there are no API fees. It costs $0 and runs right in your browser. Nothing gets uploaded anywhere, and you don't need an account or a key.</p><ul><li><strong>It fills itself.</strong> When the grid opens, it fills in on its own until it has about 16 videos. A small label shows progress, and there's a Stop button if you want it to quit early.</li><li><strong>Topic chips.</strong> A row of chips lets you jump to a video only feed for Trending, AI &amp; Tech, Film &amp; VFX, Music, Space &amp; Science, Funny, or Documentary.</li><li><strong>Featured row.</strong> Two big videos sit at the top of the grid, the Most Popular and the Most Recent ones it has found so far.</li><li><strong>Full window Watch player.</strong> Click a video and it opens on a dark stage that covers all of X, a lot like a YouTube watch page. Sound comes on automatically, and there's a Fullscreen button. It uses X's own player, so it plays just like it does on X. Press Esc to go back to the grid.</li><li><strong>Creator channels.</strong> New in 1.3.0: click a creator's name or picture on any video card, or in the bar under the Watch player, and you get a channel page with just their videos, kind of like a YouTube channel.</li><li><strong>Back to normal X anytime.</strong> One click on \"Back to Normal X\" (or Alt+V) brings the regular timeline back, and it remembers your choice.</li></ul><p>There's also a search box at the top of the grid that searches X for videos only, plus tabs for Following, For You, Explore Videos and Bookmarks.</p><h3>How to install it</h3><p>It isn't in the Chrome Web Store, so you load it yourself. It takes about a minute.</p><ol style=\"padding-left:0;\"><li><strong>1.</strong> Go to <a href=\"https://github.com/stevel4857/x-video-tube\" target=\"_blank\" rel=\"noopener\">github.com/stevel4857/x-video-tube</a>, click the green <strong>Code</strong> button and choose <strong>Download ZIP</strong>. Unzip it. You should end up with an <code>x-video-tube</code> folder that has <code>manifest.json</code> inside.</li><li><strong>2.</strong> Open the extensions page. In Chrome, type <code>chrome://extensions</code> in the address bar. In Edge, type <code>edge://extensions</code>.</li><li><strong>3.</strong> Turn on <strong>Developer mode</strong>. It's in the top right corner in Chrome, and in the left menu in Edge.</li><li><strong>4.</strong> Click <strong>Load unpacked</strong> and pick the <code>x-video-tube</code> folder itself, not a file inside it.</li><li><strong>5.</strong> Open <a href=\"https://x.com\" target=\"_blank\" rel=\"noopener\">x.com</a> and refresh the page. That's it.</li></ol><p>If Alt+V doesn't work, another extension might already be using it. You can change it at <code>chrome://extensions/shortcuts</code> (in Edge, <code>edge://extensions/shortcuts</code>).</p><h3>A couple of honest notes</h3><p>The grid only shows videos that X has loaded in the feed you're on, though it keeps looking as you load more. And X changes how its pages are built now and then. If the grid ever starts missing videos, it'll probably need an update. If that happens, let me know.</p><p>You can grab it here: <a href=\"https://github.com/stevel4857/x-video-tube\" target=\"_blank\" rel=\"noopener\">github.com/stevel4857/x-video-tube</a>.</p><p><em>Related: <a href=\"/blog/wordcut-free-video-editor-for-windows\">WordCut: Free Video Editor for Windows</a>.</em></p>",
+    "tags": [
+      "X Video Tube",
+      "Open Source",
+      "Browser Extension",
+      "Chrome",
+      "Edge",
+      "Video"
+    ],
+    "image": "/assets/images/x-video-tube-post/x-video-tube-grid.jpg",
+    "imageWebp": "/assets/images/x-video-tube-post/x-video-tube-grid.webp",
+    "imageAlt": "X Video Tube on x.com: a dark video grid with topic chips across the top, a Featured row with the MOST POPULAR SpaceX Liftoff video and the MOST RECENT Sutro Baths video, and rows of video cards below"
+  },
+  {
     "id": 28,
     "slug": "i-wrote-a-song-for-my-daughter-then-i-built-her-a-singer",
     "title": "I Wrote a Song for My Daughter, Then I Built Her a Singer",

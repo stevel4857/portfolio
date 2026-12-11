@@ -9,6 +9,14 @@ language: "en"
 
 Articles by Steve Luiting on strategic web design, digital preservation, and AI-accelerated workflows.
 
+## [X Video Tube: Turn X Into a Clean Video Grid](https://steveknowsweb.com/blog/x-video-tube-turn-x-into-a-clean-video-grid)
+
+*2026-12-11 · Experiments · 3 min*
+
+I made a free, open source Chrome and Edge extension that turns x.com into a clean, dark, YouTube style grid of videos only. No API fees, and one click takes you back to normal X.
+
+Markdown: [x-video-tube-turn-x-into-a-clean-video-grid.md](/md/blog/x-video-tube-turn-x-into-a-clean-video-grid.md)
+
 ## [I Wrote a Song for My Daughter, Then I Built Her a Singer](https://steveknowsweb.com/blog/i-wrote-a-song-for-my-daughter-then-i-built-her-a-singer)
 
 *2026-12-06 · Music · 5 min*
