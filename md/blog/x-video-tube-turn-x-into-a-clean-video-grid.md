@@ -61,4 +61,10 @@ The grid only shows videos that X has loaded in the feed you're on, though it ke
 
 You can grab it here: [latest release on GitHub](https://github.com/stevel4857/x-video-tube/releases/latest), or see the code at [github.com/stevel4857/x-video-tube](https://github.com/stevel4857/x-video-tube).
 
+### Ideas, bugs, and tips
+
+Have an idea for X Video Tube, or found a bug? Post it on [GitHub Issues](https://github.com/stevel4857/x-video-tube/issues). If you don't use GitHub, you can reach me through my [contact page](https://steveknowsweb.com/#contact) instead.
+
+X Video Tube is free. If you like it and want to help keep it going, you can leave a tip in my [Stripe tip jar](https://buy.stripe.com/eVq3cw2gr7jVcQ1d1xaIM00). Thanks!
+
 *Related: [WordCut: Free Video Editor for Windows](https://steveknowsweb.com/blog/wordcut-free-video-editor-for-windows).*
