@@ -11,9 +11,9 @@ Articles by Steve Luiting on strategic web design, digital preservation, and AI-
 
 ## [X Video Tube: Turn X Into a Clean Video Grid](https://steveknowsweb.com/blog/x-video-tube-turn-x-into-a-clean-video-grid)
 
-*2026-12-11 · Experiments · 3 min*
+*2026-12-11 · Experiments · 4 min*
 
-I made a free, open source Chrome and Edge extension that turns x.com into a clean, dark, YouTube style grid of videos only. No API fees, and one click takes you back to normal X.
+I made X Video Tube, a free, open source extension and app that turns x.com into a clean, dark, YouTube style grid of videos only. It's for Chrome, Edge, Windows, macOS, Linux and Android. No API fees.
 
 Markdown: [x-video-tube-turn-x-into-a-clean-video-grid.md](/md/blog/x-video-tube-turn-x-into-a-clean-video-grid.md)
 
