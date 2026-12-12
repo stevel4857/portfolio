@@ -17,6 +17,9 @@
        Primary load here; js/ruffle-demo.js falls back to jsDelivr if unpkg is blocked (common in Firefox ETP). -->
   <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
   <script src="/js/ruffle-demo.js" defer></script>
+
+  <!-- Stripe Buy Button (tip jar) used inside blog post popups; scripts in modal innerHTML do not run -->
+  <script async src="https://js.stripe.com/v3/buy-button.js"></script>
   
   <!-- A-Frame is loaded dynamically only for the 3D A-Frame 2D post to avoid polluting other pages -->
 

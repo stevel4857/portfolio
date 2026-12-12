@@ -65,6 +65,10 @@ You can grab it here: [latest release on GitHub](https://github.com/stevel4857/x
 
 Have an idea for X Video Tube, or found a bug? Post it on [GitHub Issues](https://github.com/stevel4857/x-video-tube/issues). If you don't use GitHub, you can reach me through my [contact page](https://steveknowsweb.com/#contact) instead.
 
-X Video Tube is free. If you like it and want to help keep it going, you can leave a tip in my [Stripe tip jar](https://buy.stripe.com/eVq3cw2gr7jVcQ1d1xaIM00). Thanks!
+X Video Tube is free. If you like it and want to help keep it going, you can leave a tip in my [Stripe tip jar](https://buy.stripe.com/00w28s08j8nZ4jv2mTaIM01). Thanks!
+
+[![QR code for the X Video Tube tip jar](https://steveknowsweb.com/assets/images/x-video-tube-post/x-video-tube-tip-qr.png)](https://buy.stripe.com/00w28s08j8nZ4jv2mTaIM01)
+
+Scan to tip on your phone
 
 *Related: [WordCut: Free Video Editor for Windows](https://steveknowsweb.com/blog/wordcut-free-video-editor-for-windows).*

@@ -281,6 +281,12 @@ function buildBlogPermalinks(posts) {
   <script src="/js/flipbook.js" defer></script>`
       : '';
 
+    // Posts with a Stripe Buy Button (tip jar) need Stripe's buy-button.js in <head>.
+    const stripeHead = String(post.content || '').includes('<stripe-buy-button')
+      ? `
+  <script async src="https://js.stripe.com/v3/buy-button.js"></script>`
+      : '';
+
     const html = `<!DOCTYPE html>
 <html lang="en" data-scroll-fx>
 <head>
@@ -293,7 +299,7 @@ function buildBlogPermalinks(posts) {
   ${post.image ? `<meta property="og:image" content="${SITE}${post.image}">` : ''}
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/steveknowswebdesign-favicon.png">
   <link rel="stylesheet" href="/css/tailwind.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">${ruffleHead}${flipbookHead}
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">${ruffleHead}${flipbookHead}${stripeHead}
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Playfair+Display:wght@700&amp;display=swap');
     body { font-family: "Inter", system_ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
