@@ -159,6 +159,24 @@
   line-height: 1.7;
 }
 
+/* Links inside blog post content and the blog popup.
+   Tailwind's reset strips link color and underlines, so make them clearly clickable.
+   Button-style links carry their own inline background/color, so leave those alone. */
+.blog-content a:not([style*="background"]) {
+  color: #1e2937;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: #94a3b8;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.blog-content a:not([style*="background"]):hover,
+.blog-content a:not([style*="background"]):focus-visible {
+  color: #9f1239;
+  text-decoration-color: #9f1239;
+}
+
 .modal {
   animation: modalEnter 0.2s cubic-bezier(0.32, 0.72, 0, 1);
 }
