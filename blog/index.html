@@ -130,7 +130,14 @@
           <span id="modal-category" class="category-pill"></span>
           <span id="modal-date" class="text-sm text-slate-500"></span>
         </div>
-        <button onclick="closePostModal()" class="text-slate-400 hover:text-slate-700 transition text-2xl leading-none w-9 h-9 flex items-center justify-center">×</button>
+        <div class="flex items-center gap-x-2">
+          <button type="button" id="modal-share" onclick="shareModalPost()" aria-label="Share this article"
+                  class="inline-flex items-center gap-x-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition whitespace-nowrap">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+            <span class="share-label">Share</span>
+          </button>
+          <button onclick="closePostModal()" aria-label="Close" class="text-slate-400 hover:text-slate-700 transition text-2xl leading-none w-9 h-9 flex items-center justify-center">×</button>
+        </div>
       </div>
 
       <!-- Modal Content -->
@@ -390,6 +397,10 @@
       document.getElementById('modal-date').textContent = new Date(post.date).toLocaleDateString('en-US', { 
         month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC'
       });
+      // Share button always points at the post that is open right now
+      activeSharePost = { slug: post.slug, title: post.title };
+      resetShareButton(document.getElementById('modal-share'));
+
       document.getElementById('modal-author').textContent = post.author;
       document.getElementById('modal-readtime').textContent = post.readTime;
 
@@ -459,6 +470,76 @@
       } else {
         setModalContent();
       }
+    }
+
+    // Share button: native share sheet on phones, copy the article link on computers
+    let activeSharePost = null;
+
+    function postShareUrl(slug) {
+      return 'https://steveknowsweb.com/blog/' + slug + '/';
+    }
+
+    function isMobileShareDevice() {
+      return !!(navigator.share && navigator.maxTouchPoints > 0 && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent));
+    }
+
+    function resetShareButton(btn) {
+      if (!btn) return;
+      clearTimeout(btn._shareTimer);
+      const label = btn.querySelector('.share-label');
+      if (label) label.textContent = 'Share';
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    async function copyShareUrl(url) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(url);
+          return true;
+        } catch (err) {
+          // fall through to the textarea fallback
+        }
+      }
+      return copyTextFallback(url);
+    }
+
+    async function sharePostLink(btn, slug, title) {
+      if (!btn || !slug) return;
+      const url = postShareUrl(slug);
+      if (isMobileShareDevice()) {
+        try {
+          await navigator.share({ title: title || document.title, url });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+          // otherwise fall back to copying the link
+        }
+      }
+      const copied = await copyShareUrl(url);
+      if (!copied) return;
+      const label = btn.querySelector('.share-label');
+      if (label) label.textContent = 'Copied!';
+      clearTimeout(btn._shareTimer);
+      btn._shareTimer = setTimeout(() => resetShareButton(btn), 2000);
+    }
+
+    function shareModalPost() {
+      if (!activeSharePost) return;
+      sharePostLink(document.getElementById('modal-share'), activeSharePost.slug, activeSharePost.title);
     }
 
     function closePostModal() {
