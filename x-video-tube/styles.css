@@ -215,20 +215,13 @@ html.motion-ok .track {
   pointer-events: none;
 }
 
-.mark { width: 62%; height: auto; display: block; }
-
-.stage .mark-stroke {
-  fill: none;
-  stroke: var(--mark);
-  stroke-width: 2.45;
-  stroke-linecap: square;
-  stroke-dasharray: 30;
-  stroke-dashoffset: 30;
+.mark-logo {
+  width: 68%;
+  height: auto;
+  display: block;
 }
 
-.stage .mark-logo { fill: var(--mark); opacity: 0; }
-
-.static-story .mark-stroke { display: none; }
+.stage .mark-logo { opacity: 0; }
 
 .stage .devices {
   position: absolute;
@@ -429,7 +422,7 @@ html.motion-ok .static-story { display: none; }
   place-items: center;
 }
 
-.static-story .mark-logo { fill: var(--mark); stroke: none; }
+.static-story .mark-logo { opacity: 1; }
 
 .static-story .devices {
   display: flex;

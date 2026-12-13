@@ -67,12 +67,6 @@
   var extras = cards.slice(GRID);
   var thumbs = gridCards.map(function (card) { return card.querySelector(".thumb"); });
   var logo = document.querySelector(".stage .mark-logo");
-  var strokes = Array.prototype.slice.call(document.querySelectorAll(".stage .mark-stroke"));
-  strokes.forEach(function (path) {
-    var len = 30;
-    try { len = path.getTotalLength(); } catch (err) { len = 30; }
-    path._len = len;
-  });
 
   function measure() {
     var w = stage.clientWidth;
@@ -150,14 +144,7 @@
     gsap.set(".stage .phone", { x: 70, opacity: 0 });
     gsap.set(".line", { opacity: 0, y: 16 });
     gsap.set(".hint", { opacity: 1, y: 0 });
-    strokes.forEach(function (path) {
-      gsap.set(path, {
-        strokeDasharray: path._len,
-        strokeDashoffset: path._len,
-        opacity: 1
-      });
-    });
-    gsap.set(logo, { opacity: 0 });
+    gsap.set(logo, { opacity: 0, scale: 0.82 });
 
     tl = gsap.timeline({
       scrollTrigger: {
@@ -212,14 +199,7 @@
       opacity: 1, scale: 1, xPercent: -50, yPercent: -50,
       duration: 0.28, ease: "power2.out"
     }, 4.22);
-    tl.to(strokes, {
-      strokeDashoffset: 0,
-      duration: 0.5,
-      stagger: 0.12,
-      ease: "power2.inOut"
-    }, 4.28);
-    tl.to(logo, { opacity: 1, duration: 0.28, ease: "power1.out" }, 4.82);
-    tl.to(strokes, { opacity: 0, duration: 0.18 }, 4.95);
+    tl.to(logo, { opacity: 1, scale: 1, duration: 0.55, ease: "power2.out" }, 4.35);
 
     say('[data-line="5"]', 4.7, 1.15);
 
