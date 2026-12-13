@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X Video Tube</title>
+  <meta name="description" content="X Video Tube turns x.com into a clean, dark grid of videos. Free and open source for Chrome, Edge, Windows, Mac, Linux and Android.">
+  <meta name="theme-color" content="#0f0f0f">
+  <link rel="canonical" href="https://steveknowsweb.com/x-video-tube/">
+  <meta property="og:title" content="X Video Tube">
+  <meta property="og:description" content="A clean, dark grid of videos from X. Free and open source.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://steveknowsweb.com/x-video-tube/">
+  <meta property="og:image" content="https://steveknowsweb.com/x-video-tube/assets/grid.jpg">
+  <link rel="icon" href="assets/icon128.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduce) document.documentElement.classList.add("motion-ok");
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="progress" aria-hidden="true"></div>
+  <a class="skip" href="#download">Skip to the download</a>
+
+  <h1 class="sr-only">X Video Tube</h1>
+  <div class="sr-story">
+    <p>X is full of great videos.</p>
+    <p>Good luck finding them.</p>
+    <p>So I fixed it.</p>
+    <p>Just the videos. Nothing else.</p>
+    <p>X Video Tube. Free and open source.</p>
+    <p>Chrome, Edge, Windows, Mac, Linux and Android.</p>
+  </div>
+
+  <main>
+    <div class="track">
+      <div class="stage" aria-hidden="true">
+        <div class="cards" id="cards"></div>
+        <div class="splash">
+          <!-- Filled X path is the Simple Icons mark (CC0). Strokes draw first, then the fill. -->
+          <svg class="mark" viewBox="0 0 24 24">
+            <path class="mark-stroke" d="M5 3.4 L19 20.6"/>
+            <path class="mark-stroke" d="M19 3.4 L5 20.6"/>
+            <path class="mark-logo" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/>
+          </svg>
+        </div>
+        <div class="devices">
+          <div class="laptop">
+            <div class="screen"><img src="assets/grid.jpg" alt="" width="1600" height="1010"></div>
+            <div class="chin"></div>
+          </div>
+          <div class="phone">
+            <div class="notch"></div>
+            <div class="screen"><img src="assets/grid.jpg" alt="" width="1600" height="1010"></div>
+          </div>
+        </div>
+        <div class="lines">
+          <p class="hint">Scroll <span>↓</span></p>
+          <p class="line" data-line="1">X is full of great videos.</p>
+          <p class="line" data-line="2">Good luck finding them.</p>
+          <p class="line" data-line="3">So I fixed it.</p>
+          <p class="line" data-line="4">Just the videos. Nothing else.</p>
+          <p class="line" data-line="5">X Video Tube. Free and open source.</p>
+          <p class="line" data-line="6">Chrome, Edge, Windows, Mac, Linux and Android.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="static-story">
+      <section class="beat">
+        <div class="feed-still">
+          <div class="skel"><i></i><i></i><i></i></div>
+          <div class="skel"><div class="slab swatch-3"></div><i></i><i></i></div>
+          <div class="skel"><i></i><i></i><i></i></div>
+          <div class="skel"><div class="slab swatch-7"></div><i></i><i></i></div>
+          <div class="skel"><i></i><i></i><i></i></div>
+        </div>
+        <p>X is full of great videos.</p>
+        <p>Good luck finding them.</p>
+      </section>
+      <section class="beat">
+        <div class="grid-still">
+          <div class="swatch swatch-1"></div>
+          <div class="swatch swatch-2"></div>
+          <div class="swatch swatch-3"></div>
+          <div class="swatch swatch-4"></div>
+          <div class="swatch swatch-5"></div>
+          <div class="swatch swatch-6"></div>
+          <div class="swatch swatch-7"></div>
+          <div class="swatch swatch-8"></div>
+          <div class="swatch swatch-9"></div>
+        </div>
+        <p>So I fixed it.</p>
+        <p>Just the videos. Nothing else.</p>
+      </section>
+      <section class="beat">
+        <div class="mark-panel">
+          <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+            <path class="mark-logo" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/>
+          </svg>
+        </div>
+        <p>X Video Tube. Free and open source.</p>
+      </section>
+      <section class="beat">
+        <div class="devices">
+          <div class="laptop">
+            <div class="screen"><img src="assets/grid.jpg" alt="X Video Tube on a laptop: a dark grid of videos" width="1600" height="1010"></div>
+            <div class="chin"></div>
+          </div>
+          <div class="phone">
+            <div class="notch"></div>
+            <div class="screen"><img src="assets/grid.jpg" alt="X Video Tube on a phone" width="1600" height="1010"></div>
+          </div>
+        </div>
+        <p>Chrome, Edge, Windows, Mac, Linux and Android.</p>
+      </section>
+    </div>
+
+    <section class="ending" id="download">
+      <p class="ending-brand"><img src="assets/icon128.png" alt="" width="36" height="36"> X Video Tube</p>
+      <p class="ending-title">Try it.<br>Tell me what to fix.</p>
+      <p class="ending-links">
+        <a href="https://steveknowsweb.com/downloads/x-video-tube-latest.zip">Download the zip</a>
+        <a href="https://github.com/stevel4857/x-video-tube">Source on GitHub</a>
+        <a href="https://github.com/stevel4857/x-video-tube/issues">GitHub Issues</a>
+      </p>
+      <p class="tip">If you like it, the <a href="https://buy.stripe.com/00w28s08j8nZ4jv2mTaIM01">tip jar</a> is open.</p>
+      <p class="quiet">
+        <a href="https://steveknowsweb.com/blog/x-video-tube-turn-x-into-a-clean-video-grid/">Read the story</a>
+        <a href="/">steveknowsweb.com</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="motion.js" defer></script>
+</body>
+</html>
