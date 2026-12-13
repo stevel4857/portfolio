@@ -21,67 +21,6 @@
     body {
       font-family: "Inter", system_ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    .btn-book { background-color: #9f1239; color: #fff; }
-    .btn-book:hover, .btn-book:focus-visible { background-color: #881337; color: #fff; }
-    /* Bigger tap areas for small inline links on touch screens, without changing how they look */
-    @media (pointer: coarse), (max-width: 767px) {
-      .tap-target { display: inline-flex; align-items: center; min-height: 44px; }
-    }
-
-    /* Homepage hero: full-bleed cover close-up, same 68vh scale as the live site.
-       object-position pins the eyes so they stay in frame on wide, short screens. */
-    .hero-portrait {
-      position: relative;
-      display: flex;
-      align-items: flex-start;
-      overflow: hidden;
-      min-height: 68vh;
-      background-color: #111;
-    }
-    .hero-portrait-photo {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-    }
-    .hero-portrait-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 50% 50%;
-      filter: none;
-    }
-    /* Same dimming wash as the live hero, plus a light left fade for the type */
-    .hero-portrait-shade {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(
-          to bottom,
-          rgba(0, 0, 0, 0.55) 0%,
-          rgba(0, 0, 0, 0.45) 50%,
-          rgba(0, 0, 0, 0.65) 100%
-        ),
-        linear-gradient(
-          to right,
-          rgba(0, 0, 0, 0.28) 0%,
-          rgba(0, 0, 0, 0.10) 38%,
-          rgba(0, 0, 0, 0) 58%
-        );
-    }
-    .hero-portrait-inner {
-      position: relative;
-      z-index: 10;
-      width: 100%;
-      max-width: 72rem;
-      margin: 0 auto;
-      padding: 4rem 1.5rem 2rem;
-    }
-    .hero-portrait-copy {
-      position: relative;
-      max-width: 48rem;
-    }
   </style>
 </head>
 <body class="bg-white text-slate-900 antialiased">
