@@ -4,6 +4,9 @@
 /testimonials.html /testimonials 301
 /index.html / 301
 
+# Old X Video Tube download link
+/downloads/x-video-tube-1.5.0.zip /downloads/x-video-tube-latest.zip 301
+
 # Blog listing is blog/index.html (and blog.html kept in sync for local).
 # Do not rewrite /blog → blog.html: with a blog/ directory that loops with
 # Cloudflare pretty-URL redirects (ERR_TOO_MANY_REDIRECTS).
