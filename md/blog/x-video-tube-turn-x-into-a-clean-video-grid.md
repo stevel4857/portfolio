@@ -35,7 +35,7 @@ There's also a search box at the top of the grid that searches X for videos only
 
 Everything is on the [latest GitHub release](https://github.com/stevel4857/x-video-tube/releases/latest), so these links always point to the newest builds.
 
--   **Chrome & Edge extension** (v1.5.0): the source zip. Unzip it and load the `x-video-tube` folder with Load unpacked. The steps are below. [Get it on GitHub](https://github.com/stevel4857/x-video-tube/releases/latest)
+-   **Chrome & Edge extension** (v1.5.0): the source zip. Unzip it and load the `x-video-tube` folder with Load unpacked. The steps are below. [Download X Video Tube 1.5.0 (.zip)](https://steveknowsweb.com/downloads/x-video-tube-1.5.0.zip) or [Get it on GitHub](https://github.com/stevel4857/x-video-tube/releases/latest)
 -   **Windows:** a portable `.exe` that just runs, or a setup `.exe` that installs it. [Get it on GitHub](https://github.com/stevel4857/x-video-tube/releases/latest)
 -   **macOS:** a `.dmg` file. [Get it on GitHub](https://github.com/stevel4857/x-video-tube/releases/latest)
 -   **Linux:** an `.AppImage` file. [Get it on GitHub](https://github.com/stevel4857/x-video-tube/releases/latest)
