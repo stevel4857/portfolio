@@ -10,7 +10,7 @@ language: "en"
 ---
 I've made a few music videos with AI now, but this one is different. "If I Were an Angel" is my own song, and somewhere in the middle of making the video, it turned into a film of things that really happened to me.
 
-[Watch on YouTube](https://youtu.be/ZMWFHe2ET0k)
+[Watch on YouTube](https://youtu.be/uJA-Dmn-dMk)
 
 ### The song
 
