@@ -35,7 +35,7 @@ There's also a search box at the top of the grid that searches X for videos only
 
 Everything is on the [latest GitHub release](https://github.com/stevel4857/x-video-tube/releases/latest), so these links always point to the newest builds.
 
--   **Chrome & Edge extension** (v1.5.0): the source zip. Unzip it and load the `x-video-tube` folder with Load unpacked. The steps are below. [Download X Video Tube 1.5.0 (.zip)](https://steveknowsweb.com/downloads/x-video-tube-1.5.0.zip) or [Get it on GitHub](https://github.com/stevel4857/x-video-tube/releases/latest)
+-   **Chrome & Edge extension** (v1.5.0): the source zip. Unzip it and load the folder it creates, the one with `manifest.json` inside, with Load unpacked. The steps are below. [Download X Video Tube 1.5.0 (.zip)](https://steveknowsweb.com/downloads/x-video-tube-1.5.0.zip) or [Get it on GitHub](https://github.com/stevel4857/x-video-tube/releases/latest)
 -   **Windows:** a portable `.exe` that just runs, or a setup `.exe` that installs it. [Get it on GitHub](https://github.com/stevel4857/x-video-tube/releases/latest)
 -   **macOS:** a `.dmg` file. [Get it on GitHub](https://github.com/stevel4857/x-video-tube/releases/latest)
 -   **Linux:** an `.AppImage` file. [Get it on GitHub](https://github.com/stevel4857/x-video-tube/releases/latest)
@@ -47,10 +47,10 @@ The desktop builds for Windows, macOS and Linux are unsigned. On Windows, SmartS
 
 For the Chrome and Edge extension, you load it yourself. It takes about a minute.
 
-1.  **1.** Go to [github.com/stevel4857/x-video-tube](https://github.com/stevel4857/x-video-tube), click the green **Code** button and choose **Download ZIP**. Or grab the source zip from the [latest release](https://github.com/stevel4857/x-video-tube/releases/latest) if it's listed there. Unzip it. You should end up with an `x-video-tube` folder that has `manifest.json` inside.
+1.  **1.** Go to [github.com/stevel4857/x-video-tube](https://github.com/stevel4857/x-video-tube), click the green **Code** button and choose **Download ZIP**. Or grab the source zip from the [latest release](https://github.com/stevel4857/x-video-tube/releases/latest) if it's listed there. Unzip it. If you downloaded the zip from this page, you get a folder like `x-video-tube-1.5.0` with `manifest.json` inside. If you got it from GitHub, it is the `x-video-tube` folder.
 2.  **2.** Open the extensions page. In Chrome, type `chrome://extensions` in the address bar. In Edge, type `edge://extensions`.
 3.  **3.** Turn on **Developer mode**. It's in the top right corner in Chrome, and in the left menu in Edge.
-4.  **4.** Click **Load unpacked** and pick the `x-video-tube` folder itself, not a file inside it.
+4.  **4.** Click **Load unpacked** and pick the unzipped folder itself, the one with `manifest.json` inside, not a file inside it.
 5.  **5.** Open [x.com](https://x.com) and refresh the page. That's it.
 
 If Alt+V doesn't work, another extension might already be using it. You can change it at `chrome://extensions/shortcuts` (in Edge, `edge://extensions/shortcuts`).
