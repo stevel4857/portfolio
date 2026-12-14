@@ -205,131 +205,29 @@ html.motion-ok .track {
   position: absolute;
   inset: 0;
   z-index: 3;
-  display: grid;
-  place-items: center;
-  padding-bottom: var(--caption);
   opacity: 0;
   pointer-events: none;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse 62% 48% at 50% 42%, rgba(32, 58, 64, 0.55), transparent 70%),
-    radial-gradient(ellipse 90% 80% at 50% 50%, #101418 0%, #07080a 74%);
+  background: #07080a;
 }
 
-.mark-x {
-  position: relative;
-  z-index: 1;
-  height: clamp(240px, 66vh, 680px);
-  width: auto;
-  overflow: visible;
-}
-
-.x-arm {
-  fill: none;
-  stroke: #f3efe6;
-  stroke-width: 0.9;
-  stroke-linejoin: miter;
-  stroke-linecap: butt;
-}
-
-.x-glow .x-arm { stroke: #fff; stroke-width: 1.8; }
-.x-glow-soft .x-arm { stroke: #fff; stroke-width: 3.4; }
-.stage .x-glow,
-.stage .x-glow-soft { opacity: 0; }
-
-.mark-vignette,
-.mark-flicker,
-.mark-grain,
-.mark-scratch,
-.mark-dust {
+.mark-film,
+.mark-poster {
   position: absolute;
-  pointer-events: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  background: #07080a;
 }
 
 .mark-vignette {
+  position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 50% 46%, transparent 40%, rgba(0, 0, 0, 0.55) 100%);
-}
-
-.mark-flicker {
-  inset: 0;
-  background: #fff;
-  mix-blend-mode: soft-light;
-  opacity: 0;
-  animation: mark-flicker 4.8s linear infinite;
-}
-
-.mark-grain {
-  inset: -20%;
-  opacity: 0.34;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 160px 160px;
-}
-
-.mark-scene .mark-grain {
-  animation: mark-grain 0.42s steps(4) infinite;
-}
-
-.mark-scratch {
-  top: 14%;
-  left: 46%;
-  width: 1px;
-  height: 34%;
-  background: linear-gradient(transparent, rgba(255, 255, 255, 0.45), transparent);
-  opacity: 0;
-  transform: rotate(7deg);
-  animation: mark-scratch 11s linear infinite;
-}
-
-.mark-scratch-b {
-  top: 48%;
-  left: 22%;
-  height: 16%;
-  transform: rotate(-12deg);
-  animation-duration: 15s;
-  animation-delay: -6s;
-}
-
-.mark-dust {
-  top: 28%;
-  left: 63%;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.45);
-  opacity: 0;
-  animation: mark-dust 7s linear infinite;
-}
-
-.mark-dust-b { top: 62%; left: 31%; animation-delay: -3s; animation-duration: 9s; }
-.mark-dust-c { top: 40%; left: 74%; width: 2px; height: 2px; animation-delay: -5s; animation-duration: 8s; }
-
-@keyframes mark-grain {
-  0% { transform: translate(0, 0); }
-  25% { transform: translate(-10px, 6px); }
-  50% { transform: translate(7px, -9px); }
-  75% { transform: translate(-6px, -4px); }
-  100% { transform: translate(0, 0); }
-}
-
-@keyframes mark-flicker {
-  0%, 90%, 100% { opacity: 0; }
-  92% { opacity: 0.045; }
-  93% { opacity: 0; }
-  96% { opacity: 0.03; }
-}
-
-@keyframes mark-scratch {
-  0%, 88%, 100% { opacity: 0; }
-  90% { opacity: 0.2; }
-  93% { opacity: 0; }
-}
-
-@keyframes mark-dust {
-  0%, 80%, 100% { opacity: 0; }
-  84% { opacity: 0.35; }
-  90% { opacity: 0; }
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 46%, transparent 46%, rgba(0, 0, 0, 0.45) 100%);
 }
 
 .stage .devices {
@@ -524,20 +422,14 @@ html.motion-ok .static-story { display: none; }
 
 .mark-panel {
   position: relative;
-  width: min(560px, 88vw);
-  aspect-ratio: 1;
+  width: min(920px, 92vw);
+  aspect-ratio: 16 / 9;
   margin: 0 auto 28px;
-  display: grid;
-  place-items: center;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse 62% 48% at 50% 42%, rgba(32, 58, 64, 0.55), transparent 70%),
-    #07080a;
+  background: #07080a;
 }
 
-.static-story .x-arm { stroke-dashoffset: 0; }
-.static-story .x-glow-soft { opacity: 0.16; }
-.static-story .mark-x { height: 72%; }
+.mark-panel .mark-poster { position: absolute; }
 
 .static-story .devices {
   display: flex;
@@ -625,7 +517,6 @@ html.motion-ok .static-story { display: none; }
   .notch { height: 4px; margin-bottom: 5px; }
   .chin { margin-top: 6px; }
   :root { --caption: 168px; }
-  .mark-x { height: clamp(200px, 46vh, 360px); }
   .grid-still { gap: 6px; }
   .quiet a { display: inline-block; margin: 8px 10px 0 !important; }
 }
@@ -634,8 +525,6 @@ html.motion-ok .static-story { display: none; }
   .track { display: none !important; }
   .static-story { display: block !important; }
   .progress, .hint { display: none !important; }
-  .mark-grain { animation: none !important; }
-  .mark-flicker, .mark-scratch, .mark-dust { animation: none !important; opacity: 0 !important; }
   .sr-story { display: none !important; }
   html.motion-ok .hint span { animation: none; }
 }

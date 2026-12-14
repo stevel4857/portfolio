@@ -67,9 +67,44 @@
   var extras = cards.slice(GRID);
   var thumbs = gridCards.map(function (card) { return card.querySelector(".thumb"); });
   var markScene = document.querySelector(".stage .mark-scene");
-  var arms = document.querySelectorAll(".stage .x-crisp .x-arm");
-  var glow = document.querySelector(".stage .x-glow");
-  var glowSoft = document.querySelector(".stage .x-glow-soft");
+  var film = document.querySelector(".stage .mark-film");
+  var filmTarget = 0;
+  var filmDuration = 21.583;
+  var narrow = window.matchMedia("(max-width: 699px)");
+
+  function filmSrc() {
+    return narrow.matches
+      ? "assets/x-reveal-scrub-mobile.mp4"
+      : "assets/x-reveal-scrub.mp4";
+  }
+
+  function loadFilm() {
+    var next = filmSrc();
+    if (film.getAttribute("src") === next) return;
+    film.src = next;
+    film.load();
+  }
+
+  loadFilm();
+  if (narrow.addEventListener) narrow.addEventListener("change", loadFilm);
+  film.addEventListener("loadedmetadata", function () {
+    if (isFinite(film.duration) && film.duration > 0) filmDuration = film.duration;
+  });
+  film.pause();
+
+  if (!window.__xvtFilmTick) {
+    window.__xvtFilmTick = true;
+    var chase = function () {
+      if (film.readyState >= 2 && !film.seeking) {
+        var gap = filmTarget - film.currentTime;
+        if (Math.abs(gap) > 0.04) {
+          film.currentTime = film.currentTime + gap * 0.35;
+        }
+      }
+      requestAnimationFrame(chase);
+    };
+    requestAnimationFrame(chase);
+  }
 
   function measure() {
     var w = stage.clientWidth;
@@ -141,12 +176,7 @@
     });
     gsap.set(thumbs, { opacity: 0, scale: 1.06 });
     gsap.set(".card-copy", { opacity: 1 });
-    arms.forEach(function (path) {
-      var len = path.getTotalLength();
-      gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
-    });
     gsap.set(markScene, { opacity: 0 });
-    gsap.set([glow, glowSoft], { opacity: 0 });
     gsap.set(".stage .devices", { opacity: 0 });
     gsap.set(".stage .laptop", { x: -70, opacity: 0 });
     gsap.set(".stage .phone", { x: 70, opacity: 0 });
@@ -203,16 +233,7 @@
 
     tl.to(gridCards, { opacity: 0, duration: 0.28, ease: "power1.in" }, 4.15);
     tl.to(markScene, { opacity: 1, duration: 0.55, ease: "power1.inOut" }, 4.22);
-    tl.to(arms, {
-      strokeDashoffset: 0,
-      duration: 3.15,
-      ease: "none",
-      stagger: 0.55
-    }, 4.75);
-    tl.to(glowSoft, { opacity: 0.9, duration: 0.5, ease: "power2.out" }, 7.65);
-    tl.to(glow, { opacity: 1, duration: 0.42, ease: "power2.out" }, 7.75);
-    tl.to(glowSoft, { opacity: 0.16, duration: 0.75, ease: "power1.inOut" }, 8.25);
-    tl.to(glow, { opacity: 0.26, duration: 0.75, ease: "power1.inOut" }, 8.25);
+    tl.to({}, { duration: 4.5 }, 4.7);
 
     say('[data-line="5"]', 7.85, 1.45);
 
@@ -223,6 +244,15 @@
 
     tl.to('[data-line="6"]', { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 9.55);
     tl.to({}, { duration: 0.45 }, 10.05);
+
+    tl.eventCallback("onUpdate", function () {
+      var from = 4.7;
+      var to = 9.2;
+      var p = (tl.time() - from) / (to - from);
+      if (p < 0) p = 0;
+      if (p > 1) p = 1;
+      filmTarget = p * filmDuration;
+    });
 
     gsap.to(".progress", {
       scaleX: 1,
