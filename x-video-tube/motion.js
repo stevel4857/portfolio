@@ -67,58 +67,170 @@
   var extras = cards.slice(GRID);
   var thumbs = gridCards.map(function (card) { return card.querySelector(".thumb"); });
   var markScene = document.querySelector(".stage .mark-scene");
-  var film = document.querySelector(".stage .mark-film");
-  var filmTarget = 0;
-  var filmDuration = 21.583;
-  var narrow = window.matchMedia("(max-width: 699px)");
+  var markLogo = markScene.querySelector(".mark-logo");
+  var markPool = markScene.querySelector(".mark-pool");
+  var bloomWide = markScene.querySelector(".mark-bloom-wide");
+  var bloomTight = markScene.querySelector(".mark-bloom");
+  var ghostR = markScene.querySelector(".mark-ghost-r");
+  var ghostC = markScene.querySelector(".mark-ghost-c");
+  var markSlice = markScene.querySelector(".mark-slice");
+  var markNoise = markScene.querySelector(".mark-noise");
+  var markScan = markScene.querySelector(".mark-scan");
+  var noiseCtx = markNoise.getContext("2d", { alpha: true });
+  var progressTarget = 0;
+  var progressShown = 0;
+  var markRAF = 0;
+  var markFrame = 0;
+  var inView = true;
+  var jitterX = 0;
+  var jitterY = 0;
+  var noiseDirty = false;
+  var noiseImage = null;
 
-  function filmSrc() {
-    return narrow.matches
-      ? "assets/x-reveal-scrub-mobile.mp4"
-      : "assets/x-reveal-scrub.mp4";
+  function sizeNoise() {
+    var rect = markScene.getBoundingClientRect();
+    var w = Math.max(1, Math.round(rect.width));
+    var h = Math.max(1, Math.round(rect.height));
+    var bw = Math.min(560, w);
+    var bh = Math.max(1, Math.round(h * (bw / w)));
+    if (bh > 420) {
+      bw = Math.max(1, Math.round(bw * (420 / bh)));
+      bh = 420;
+    }
+    if (markNoise.width !== bw || markNoise.height !== bh) {
+      markNoise.width = bw;
+      markNoise.height = bh;
+      noiseImage = null;
+    }
   }
 
-  var filmToken = 0;
-  function loadFilm() {
-    var next = filmSrc();
-    if (film.dataset.file === next) return;
-    film.dataset.file = next;
-    var token = ++filmToken;
-    fetch(next).then(function (res) {
-      if (!res.ok) throw new Error("film");
-      return res.blob();
-    }).then(function (blob) {
-      if (token !== filmToken) return;
-      if (film._url) URL.revokeObjectURL(film._url);
-      film._url = URL.createObjectURL(blob);
-      film.src = film._url;
-    }).catch(function () {
-      if (token !== filmToken) return;
-      film.removeAttribute("src");
-      film.src = next;
-    });
+  function showLayer(el, amount) {
+    if (amount < 0.03) {
+      el.style.visibility = "hidden";
+      el.style.opacity = "0";
+      return;
+    }
+    el.style.visibility = "visible";
+    el.style.opacity = String(Math.min(1, amount));
   }
 
-  loadFilm();
-  if (narrow.addEventListener) narrow.addEventListener("change", loadFilm);
-  film.addEventListener("loadedmetadata", function () {
-    if (isFinite(film.duration) && film.duration > 0) filmDuration = film.duration;
-  });
-  film.pause();
-
-  if (!window.__xvtFilmTick) {
-    window.__xvtFilmTick = true;
-    var chase = function () {
-      if (film.readyState >= 2 && !film.seeking) {
-        var gap = filmTarget - film.currentTime;
-        if (Math.abs(gap) > 0.04) {
-          film.currentTime = film.currentTime + gap * 0.35;
+  function paintNoise(amount) {
+    sizeNoise();
+    var w = markNoise.width;
+    var h = markNoise.height;
+    if (!noiseImage) noiseImage = noiseCtx.createImageData(w, h);
+    var data = noiseImage.data;
+    data.fill(0);
+    var step = w > 420 ? 3 : 2;
+    var y;
+    for (y = 0; y < h; y += 2) {
+      var row = y * w * 4;
+      var x;
+      for (x = (y & 2); x < w; x += step) {
+        if (Math.random() > 0.62) continue;
+        var i = row + x * 4;
+        var n = Math.random();
+        if (n < 0.035 * amount) {
+          var tone = (Math.random() * 3) | 0;
+          data[i] = tone === 0 ? 255 : 30;
+          data[i + 1] = tone === 1 ? 230 : 36;
+          data[i + 2] = tone === 2 ? 255 : 48;
+          data[i + 3] = 170;
+        } else {
+          var v = 168 + ((n * 80) | 0);
+          data[i] = data[i + 1] = data[i + 2] = v;
+          data[i + 3] = 36 + ((n * 80) | 0);
         }
       }
-      requestAnimationFrame(chase);
-    };
-    requestAnimationFrame(chase);
+    }
+    noiseCtx.putImageData(noiseImage, 0, 0);
+    var streaks = 8 + ((amount * 16) | 0);
+    var s;
+    for (s = 0; s < streaks; s++) {
+      var a = (0.08 + Math.random() * 0.42) * (0.4 + amount * 0.6);
+      var roll = Math.random();
+      if (roll < 0.14) noiseCtx.fillStyle = "rgba(255,64,88," + a + ")";
+      else if (roll < 0.28) noiseCtx.fillStyle = "rgba(64,214,255," + a + ")";
+      else if (roll < 0.36) noiseCtx.fillStyle = "rgba(255,214,120," + a + ")";
+      else noiseCtx.fillStyle = "rgba(255,255,255," + a + ")";
+      noiseCtx.fillRect(Math.random() * w * 0.18, Math.random() * h, w * (0.34 + Math.random() * 0.66), Math.random() < 0.12 ? 2 : 1);
+    }
+    noiseDirty = true;
   }
+
+  function clearNoise() {
+    noiseCtx.clearRect(0, 0, markNoise.width, markNoise.height);
+    noiseDirty = false;
+  }
+
+  function applyMark(p) {
+    var glitch = Math.pow(Math.max(0, 1 - p), 0.62);
+    var scale = 0.045 + 0.955 * Math.pow(Math.max(0, p), 1.12);
+    if ((markFrame % 4) === 0) {
+      if (glitch > 0.16) {
+        jitterX = (Math.random() - 0.5) * 16 * glitch;
+        jitterY = (Math.random() - 0.5) * 6 * glitch;
+      } else {
+        jitterX = 0;
+        jitterY = 0;
+      }
+    }
+    markLogo.style.transform = "translate3d(calc(-50% + " + jitterX.toFixed(2) + "px), calc(-50% + " + jitterY.toFixed(2) + "px), 0) scale(" + scale.toFixed(4) + ")";
+    var base = 0.32 + 0.68 * Math.min(1, p / 0.4);
+    var flick = glitch > 0.08 ? (Math.random() - 0.5) * 0.1 * glitch : 0;
+    markLogo.style.opacity = String(Math.max(0.12, Math.min(1, base + flick)));
+    bloomWide.style.opacity = String(0.4 + glitch * 0.55);
+    bloomTight.style.opacity = String(0.28 + (1 - glitch) * 0.62);
+    markPool.style.opacity = String(0.16 + (1 - glitch) * 0.5);
+    var shift = glitch * (stage.clientWidth < 720 ? 5 : 12);
+    ghostR.style.transform = "translate3d(" + shift.toFixed(2) + "px,0,0)";
+    ghostC.style.transform = "translate3d(" + (-shift * 0.78).toFixed(2) + "px,0,0)";
+    showLayer(ghostR, glitch < 0.04 ? 0 : 0.22 + glitch * 0.68);
+    showLayer(ghostC, glitch < 0.04 ? 0 : 0.18 + glitch * 0.58);
+    if (glitch > 0.22 && (markFrame % 6) === 0 && Math.random() < 0.7) {
+      var top = Math.random() * 76;
+      var band = 5 + Math.random() * 12;
+      markSlice.style.clipPath = "inset(" + top.toFixed(1) + "% 0 " + Math.max(0, 100 - top - band).toFixed(1) + "% 0)";
+      markSlice.style.transform = "translate3d(" + ((Math.random() - 0.5) * 40 * glitch).toFixed(1) + "px,0,0)";
+      showLayer(markSlice, 0.45 + Math.random() * 0.4);
+    } else if ((markFrame % 6) === 0) {
+      showLayer(markSlice, 0);
+    }
+    markScan.style.opacity = String(glitch * 0.55);
+    markNoise.style.opacity = String(Math.min(0.7, glitch * 0.62));
+    return glitch;
+  }
+
+  function tickMark() {
+    markFrame++;
+    var gap = progressTarget - progressShown;
+    progressShown += gap * 0.32;
+    if (Math.abs(progressTarget - progressShown) < 0.0005) progressShown = progressTarget;
+    var opacity = parseFloat(gsap.getProperty(markScene, "opacity")) || 0;
+    var active = inView && !document.hidden && opacity > 0.02;
+    var glitch = applyMark(progressShown);
+    if (active && glitch > 0.03) paintNoise(glitch);
+    else if (noiseDirty) clearNoise();
+    var moving = Math.abs(progressTarget - progressShown) > 0.0005;
+    if (active && (moving || glitch > 0.03)) markRAF = requestAnimationFrame(tickMark);
+    else markRAF = 0;
+  }
+
+  function startMark() {
+    if (markRAF) return;
+    markRAF = requestAnimationFrame(tickMark);
+  }
+
+  if ("IntersectionObserver" in window) {
+    var watcher = new IntersectionObserver(function (entries) {
+      inView = entries[0].isIntersecting;
+      if (inView) startMark();
+    }, { threshold: 0.02 });
+    watcher.observe(markScene);
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) startMark();
+  });
 
   function measure() {
     var w = stage.clientWidth;
@@ -265,7 +377,9 @@
       var p = (tl.time() - from) / (to - from);
       if (p < 0) p = 0;
       if (p > 1) p = 1;
-      filmTarget = p * filmDuration;
+      progressTarget = p;
+      var seen = parseFloat(gsap.getProperty(markScene, "opacity")) || 0;
+      if (seen > 0.01 || p > 0) startMark();
     });
 
     gsap.to(".progress", {

@@ -211,23 +211,104 @@ html.motion-ok .track {
   background: #07080a;
 }
 
-.mark-film,
-.mark-poster {
+.mark-logo {
+  position: absolute;
+  left: 50%;
+  top: calc((100% - var(--caption)) / 2);
+  width: min(90vw, 680px);
+  aspect-ratio: 1;
+  transform: translate3d(-50%, -50%, 0) scale(0.05);
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.mark-logo img,
+.mark-logo .mark-play {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
   display: block;
-  background: #07080a;
+  object-fit: contain;
+}
+
+.mark-pool {
+  position: absolute;
+  left: -28%;
+  top: -28%;
+  width: 156%;
+  height: 156%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.2) 34%, rgba(255, 255, 255, 0) 68%);
+  pointer-events: none;
+}
+
+.mark-bloom-wide,
+.mark-bloom,
+.mark-ghost,
+.mark-slice,
+.mark-core,
+.mark-still,
+.mark-still-glow {
+  filter: url(#key-black);
+}
+
+.mark-bloom-wide {
+  filter: url(#key-black) blur(26px);
+  mix-blend-mode: screen;
+  opacity: 0.8;
+}
+
+.mark-bloom {
+  filter: url(#key-black) blur(8px);
+  mix-blend-mode: screen;
+  opacity: 0.7;
+}
+
+.mark-ghost-r { filter: url(#ca-red); mix-blend-mode: screen; opacity: 0; }
+.mark-ghost-c { filter: url(#ca-cyan); mix-blend-mode: screen; opacity: 0; }
+
+.mark-slice {
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+
+.mark-core {
+  filter: url(#key-black) drop-shadow(0 0 8px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 22px rgba(255, 255, 255, 0.45));
+}
+
+.mark-play { pointer-events: none; }
+
+.mark-noise,
+.mark-scan {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.mark-noise {
+  z-index: 2;
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+
+.mark-scan {
+  z-index: 3;
+  opacity: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.045) 0 1px,
+    transparent 1px 3px
+  );
 }
 
 .mark-vignette {
   position: absolute;
   inset: 0;
+  z-index: 4;
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% 46%, transparent 46%, rgba(0, 0, 0, 0.45) 100%);
+  background: radial-gradient(ellipse at 50% 46%, transparent 42%, rgba(0, 0, 0, 0.55) 100%);
 }
 
 .stage .devices {
@@ -422,14 +503,35 @@ html.motion-ok .static-story { display: none; }
 
 .mark-panel {
   position: relative;
-  width: min(920px, 92vw);
-  aspect-ratio: 16 / 9;
+  width: min(440px, 78vw);
+  aspect-ratio: 1;
   margin: 0 auto 28px;
-  overflow: hidden;
-  background: #07080a;
+  display: grid;
+  place-items: center;
+  overflow: visible;
+  background: transparent;
 }
 
-.mark-panel .mark-poster { position: absolute; }
+.mark-still,
+.mark-still-glow,
+.mark-play-still {
+  width: 74%;
+  height: 74%;
+  grid-area: 1 / 1;
+}
+
+.mark-still-glow {
+  filter: url(#key-black) blur(18px);
+  mix-blend-mode: screen;
+  opacity: 0.9;
+}
+
+.mark-still {
+  position: relative;
+  filter: url(#key-black) drop-shadow(0 0 10px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 32px rgba(255, 255, 255, 0.4));
+}
+
+.mark-play-still { z-index: 1; }
 
 .static-story .devices {
   display: flex;
