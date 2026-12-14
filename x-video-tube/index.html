@@ -42,8 +42,37 @@
     <div class="track">
       <div class="stage" aria-hidden="true">
         <div class="cards" id="cards"></div>
-        <div class="splash">
-          <img class="mark-logo" src="assets/logo.svg" alt="" width="512" height="512">
+        <div class="mark-scene">
+          <svg class="mark-x" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <filter id="xBloom" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="2.4"/>
+              </filter>
+              <filter id="xBloomSoft" x="-80%" y="-80%" width="260%" height="260%">
+                <feGaussianBlur stdDeviation="6.5"/>
+              </filter>
+            </defs>
+            <g class="x-glow-soft" filter="url(#xBloomSoft)">
+              <path class="x-arm" d="M14.9 19.5 L29.1 8.5 L85.1 80.5 L70.9 91.5 Z"/>
+              <path class="x-arm" d="M24.1 87.6 L20 84.4 L76 12.4 L80.1 15.6 Z"/>
+            </g>
+            <g class="x-glow" filter="url(#xBloom)">
+              <path class="x-arm" d="M14.9 19.5 L29.1 8.5 L85.1 80.5 L70.9 91.5 Z"/>
+              <path class="x-arm" d="M24.1 87.6 L20 84.4 L76 12.4 L80.1 15.6 Z"/>
+            </g>
+            <g class="x-crisp">
+              <path class="x-arm x-thick" d="M14.9 19.5 L29.1 8.5 L85.1 80.5 L70.9 91.5 Z"/>
+              <path class="x-arm x-thin" d="M24.1 87.6 L20 84.4 L76 12.4 L80.1 15.6 Z"/>
+            </g>
+          </svg>
+          <div class="mark-vignette"></div>
+          <div class="mark-flicker"></div>
+          <div class="mark-grain"></div>
+          <i class="mark-scratch"></i>
+          <i class="mark-scratch mark-scratch-b"></i>
+          <i class="mark-dust"></i>
+          <i class="mark-dust mark-dust-b"></i>
+          <i class="mark-dust mark-dust-c"></i>
         </div>
         <div class="devices">
           <div class="laptop">
@@ -96,7 +125,18 @@
       </section>
       <section class="beat">
         <div class="mark-panel">
-          <img class="mark-logo" src="assets/logo.svg" alt="" width="512" height="512">
+          <svg class="mark-x" viewBox="0 0 100 100" aria-hidden="true">
+            <g class="x-glow-soft">
+              <path class="x-arm" d="M14.9 19.5 L29.1 8.5 L85.1 80.5 L70.9 91.5 Z"/>
+              <path class="x-arm" d="M24.1 87.6 L20 84.4 L76 12.4 L80.1 15.6 Z"/>
+            </g>
+            <g class="x-crisp">
+              <path class="x-arm" d="M14.9 19.5 L29.1 8.5 L85.1 80.5 L70.9 91.5 Z"/>
+              <path class="x-arm" d="M24.1 87.6 L20 84.4 L76 12.4 L80.1 15.6 Z"/>
+            </g>
+          </svg>
+          <div class="mark-vignette"></div>
+          <div class="mark-grain"></div>
         </div>
         <p>X Video Tube. Free and open source.</p>
       </section>

@@ -66,7 +66,10 @@
   var gridCards = cards.slice(0, GRID);
   var extras = cards.slice(GRID);
   var thumbs = gridCards.map(function (card) { return card.querySelector(".thumb"); });
-  var logo = document.querySelector(".stage .mark-logo");
+  var markScene = document.querySelector(".stage .mark-scene");
+  var arms = document.querySelectorAll(".stage .x-crisp .x-arm");
+  var glow = document.querySelector(".stage .x-glow");
+  var glowSoft = document.querySelector(".stage .x-glow-soft");
 
   function measure() {
     var w = stage.clientWidth;
@@ -138,19 +141,23 @@
     });
     gsap.set(thumbs, { opacity: 0, scale: 1.06 });
     gsap.set(".card-copy", { opacity: 1 });
-    gsap.set(".stage .splash", { xPercent: -50, yPercent: -50, scale: 0.94, opacity: 0 });
+    arms.forEach(function (path) {
+      var len = path.getTotalLength();
+      gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
+    });
+    gsap.set(markScene, { opacity: 0 });
+    gsap.set([glow, glowSoft], { opacity: 0 });
     gsap.set(".stage .devices", { opacity: 0 });
     gsap.set(".stage .laptop", { x: -70, opacity: 0 });
     gsap.set(".stage .phone", { x: 70, opacity: 0 });
     gsap.set(".line", { opacity: 0, y: 16 });
     gsap.set(".hint", { opacity: 1, y: 0 });
-    gsap.set(logo, { opacity: 0, scale: 0.82 });
 
     tl = gsap.timeline({
       scrollTrigger: {
         trigger: ".track",
         start: "top top",
-        end: "+=560%",
+        end: "+=920%",
         pin: true,
         scrub: 0.65,
         anticipatePin: 1,
@@ -194,25 +201,28 @@
 
     say('[data-line="4"]', 3.0, 0.95);
 
-    tl.to(gridCards, { opacity: 0, duration: 0.22, ease: "power1.in" }, 4.2);
-    tl.to(".stage .splash", {
-      opacity: 1, scale: 1, xPercent: -50, yPercent: -50,
-      duration: 0.28, ease: "power2.out"
-    }, 4.22);
-    tl.to(logo, { opacity: 1, scale: 1, duration: 0.55, ease: "power2.out" }, 4.35);
+    tl.to(gridCards, { opacity: 0, duration: 0.28, ease: "power1.in" }, 4.15);
+    tl.to(markScene, { opacity: 1, duration: 0.55, ease: "power1.inOut" }, 4.22);
+    tl.to(arms, {
+      strokeDashoffset: 0,
+      duration: 3.15,
+      ease: "none",
+      stagger: 0.55
+    }, 4.75);
+    tl.to(glowSoft, { opacity: 0.9, duration: 0.5, ease: "power2.out" }, 7.65);
+    tl.to(glow, { opacity: 1, duration: 0.42, ease: "power2.out" }, 7.75);
+    tl.to(glowSoft, { opacity: 0.16, duration: 0.75, ease: "power1.inOut" }, 8.25);
+    tl.to(glow, { opacity: 0.26, duration: 0.75, ease: "power1.inOut" }, 8.25);
 
-    say('[data-line="5"]', 4.7, 1.15);
+    say('[data-line="5"]', 7.85, 1.45);
 
-    tl.to(".stage .splash", {
-      opacity: 0, xPercent: -50, yPercent: -50,
-      duration: 0.28, ease: "power1.in"
-    }, 5.95);
-    tl.set(".stage .devices", { opacity: 1 }, 6.2);
-    tl.to(".stage .laptop", { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 6.2);
-    tl.to(".stage .phone", { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 6.28);
+    tl.to(markScene, { opacity: 0, duration: 0.5, ease: "power1.inOut" }, 9.35);
+    tl.set(".stage .devices", { opacity: 1 }, 9.5);
+    tl.to(".stage .laptop", { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 9.5);
+    tl.to(".stage .phone", { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 9.58);
 
-    tl.to('[data-line="6"]', { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 6.28);
-    tl.to({}, { duration: 0.4 }, 6.9);
+    tl.to('[data-line="6"]', { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 9.55);
+    tl.to({}, { duration: 0.45 }, 10.05);
 
     gsap.to(".progress", {
       scaleX: 1,
