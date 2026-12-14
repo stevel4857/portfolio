@@ -78,11 +78,25 @@
       : "assets/x-reveal-scrub.mp4";
   }
 
+  var filmToken = 0;
   function loadFilm() {
     var next = filmSrc();
-    if (film.getAttribute("src") === next) return;
-    film.src = next;
-    film.load();
+    if (film.dataset.file === next) return;
+    film.dataset.file = next;
+    var token = ++filmToken;
+    fetch(next).then(function (res) {
+      if (!res.ok) throw new Error("film");
+      return res.blob();
+    }).then(function (blob) {
+      if (token !== filmToken) return;
+      if (film._url) URL.revokeObjectURL(film._url);
+      film._url = URL.createObjectURL(blob);
+      film.src = film._url;
+    }).catch(function () {
+      if (token !== filmToken) return;
+      film.removeAttribute("src");
+      film.src = next;
+    });
   }
 
   loadFilm();
