@@ -16,7 +16,7 @@ X never built it, so I decided to build it myself, with the help of Grok Bot.
 
 It's free and [open source on GitHub](https://github.com/stevel4857/x-video-tube), under the MIT license. The extension is at version 1.5.1 for Chrome and Edge, and there are now apps for Windows, macOS, Linux and Android too.
 
-It works on Windows, Mac and Linux. A Firefox add-on is coming soon to Firefox Add-ons, and an updated version, with new features like bookmark folders, is coming to the Chrome Web Store soon.
+A Firefox add-on is coming soon to Firefox Add-ons, and an updated version, with new features like bookmark folders, is coming to the Chrome Web Store soon.
 
 ### What it does
 
